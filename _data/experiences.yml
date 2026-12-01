@@ -7,21 +7,22 @@
       institution: "ETS (Mentors: Sandip Sinharay and Michael Fauss)"
       year: Aug. 2026 – Present
       description:
-        - Develop sequential methods for real-time detection of aberrant examinee behavior using joint response and response-time data (dissertation research).
-        - First-authored manuscript on forensic item clones for verifying external AI assistance and recovering ability estimates, in preparation for <em>Journal of Educational and Behavioral Statistics</em>.
+        - Develop quasi-Bayes sequential methods for real-time detection of aberrant examinee behavior.
+        - Build a multicategory mixture model to distinguish solution behavior, item preknowledge, and rapid guessing.
+        - Design in-session interventions that recover accurate ability estimates.
     - title: Psychometric Research Intern
       institution: National Commission on Certification of Physician Assistants (NCCPA)
       year: Jun. 2026 – Aug. 2026
       description:
-        - Developed an LLM-based content-risk scoring rubric for certification items, rated by multiple large language models and evaluated with a generalizability study.
-        - Built a Bayesian change-point model that uses content-risk scores as prior information to detect compromised items in a longitudinal assessment program.
-        - First-authored manuscript under review at <em>Applied Psychological Measurement</em>.
+        - Built a Bayesian change-point model with AI-derived priors to detect compromised items over time.
+        - Evaluated large language model ratings of item content with a structured rubric and a generalizability study.
     - title: Graduate Research Assistant
       institution: School of Engineering Education, Purdue University (NSF Grant No. 2141847)
       year: Aug. 2024 – Jul. 2025
       description:
-        - Developed, maintained, and refined CD-CAT algorithms; led parameter estimation, item-selection optimization, online calibration, and CAT tuning procedures; conducted simulation studies.
-        - Supported mathematics cognitive-diagnosis development and psychometric refinement; performed psychometric analyses of operational <a href="https://lassoeducation.org">LASSO</a>-platform data.
+        - Developed, maintained, and refined cognitive diagnostic computerized adaptive testing (CD-CAT) algorithms.
+        - Led parameter estimation, item-selection optimization, online calibration, and CAT tuning procedures, and conducted simulation studies.
+        - Supported mathematics cognitive-diagnosis development and psychometric refinement, and performed psychometric analyses of operational <a href="https://lassoeducation.org">LASSO</a>-platform data.
     - title: Statistical Consultant
       institution: '<a href="https://education.purdue.edu/research/centers-and-institutes/psychometric-investigation-lab/">Psychometric Investigation Laboratory</a>, Purdue University'
       year: Dec. 2023 – Present
