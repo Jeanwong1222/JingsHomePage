@@ -5,6 +5,8 @@
    Imported last in main.scss so these rules override the al-folio defaults.
    ========================================================================= */
 @import url('https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,300..700&display=swap');
+/* Homepage clover + publication summary: serif leaf titles, Caveat handwriting, Mali italic for the blue line */
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&family=Caveat:wght@500&family=Mali:ital,wght@1,500&display=swap');
 /* Noto Sans SC Light (思源黑体) for the Chinese name only; text= subsets the download to these two glyphs */
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300&text=%E9%BB%84%E5%A9%A7&display=swap');
 
@@ -459,3 +461,53 @@ ul.honors-list li::marker { color: var(--link); }
     opacity: 1;
   }
 }
+
+/* ---- Homepage intro: text left, research clover right (_includes/research_intro.html) ---- */
+.intro-clover { display: flex; gap: 28px; align-items: center; margin: 0.4rem 0 0.6rem; }
+.intro-clover .intro-text { flex: 1 1 0; min-width: 0; }
+.intro-clover .intro-text p { margin: 0 0 14px; }
+.intro-clover .hand-line {
+  font-family: 'Mali', cursive;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 16.5px;
+  letter-spacing: -0.1px;
+  line-height: 1.4;
+  color: #5a6fb0;
+  margin: -2px 0 14px;
+}
+@media (min-width: 901px) { .intro-clover .hand-line { white-space: nowrap; } }
+.clover-wrap { flex: 0 0 390px; text-align: center; }
+svg.clover { width: 390px; height: auto; display: block; overflow: visible; }
+svg.clover .leaf { cursor: pointer; transition: opacity 0.25s ease; }
+svg.clover.has-focus .leaf { opacity: 0.35; }
+svg.clover.has-focus .leaf.on { opacity: 1; }
+svg.clover .leaf.on .shape { stroke: #9aa0a6; }
+svg.clover .lt { font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700; font-size: 19px; fill: #2b2b2b; pointer-events: none; }
+svg.clover .ul { stroke: #e07a5f; stroke-width: 2.2; fill: none; stroke-linecap: round; pointer-events: none; }
+svg.clover .ring-t { font-family: 'Caveat', cursive; font-size: 30px; fill: #5a6fb0; letter-spacing: 0.5px; }
+.clover-cap { min-height: 4.2em; margin-top: 2px; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+.clover-cap .hint { font-family: 'Caveat', cursive; font-size: 19px; color: #5a6fb0; }
+.clover-cap b { color: var(--ink); font-weight: 600; }
+@media (max-width: 900px) {
+  .intro-clover { flex-direction: column; }
+  .clover-wrap { flex-basis: auto; width: 100%; max-width: 390px; }
+  svg.clover { width: 100%; }
+}
+
+/* ---- Publications page: clover summary chart (assets/js/pub-summary.js) ---- */
+.pub-stats-legend { display: flex; gap: 14px; justify-content: flex-end; align-items: center; flex-wrap: wrap; margin: 0.4rem 2px 8px; font-size: 12.5px; color: var(--muted); }
+.pub-stats-legend span { display: inline-flex; align-items: center; gap: 3px; }
+.pub-stats-legend svg { width: 15px; height: 15px; overflow: visible; }
+.pub-stats-legend .hand { font-family: 'Caveat', cursive; font-size: 22px; color: #5a6fb0; margin-right: auto; }
+.pub-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 1rem; }
+.pub-stats .stat { border-radius: 16px; padding: 16px 16px 14px; background: color-mix(in srgb, var(--c) 9%, #fff); }
+.pub-stats .num { font-size: 40px; font-weight: 500; line-height: 1; color: var(--ink); letter-spacing: -0.5px; }
+.pub-stats .lbl { font-size: 14px; color: var(--ink); margin: 6px 0 8px; font-weight: 500; }
+.pub-stats .clovers { display: flex; flex-wrap: wrap; gap: 2px 3px; min-height: 28px; }
+.pub-stats .clovers svg { width: 28px; height: 28px; display: block; overflow: visible; }
+.pub-stats .lf { cursor: default; transition: transform 0.15s; transform-origin: 12px 12px; }
+.pub-stats .lf:hover { transform: scale(1.25); }
+.pub-stats .sub { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+.pub-tip { position: fixed; z-index: 1000; pointer-events: none; background: #202124; color: #fff; font-size: 12.5px; line-height: 1.4; padding: 6px 9px; border-radius: 8px; max-width: 260px; opacity: 0; transition: opacity 0.12s; }
+@media (max-width: 640px) { .pub-stats { grid-template-columns: repeat(2, 1fr); } }

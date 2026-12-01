@@ -44,6 +44,7 @@
           {% assign author_array_limit = site.max_author_limit %}
         {% endif %}
 
+        {%- assign self_pos = 0 -%}
         {%- for author in entry.author_array limit: author_array_limit -%}
           {%- assign author_is_self = false -%}
           {%- assign author_last_name = author.last | remove: "¶" | remove: "&" | remove: "*" | remove: "†" | remove: "^" -%}
@@ -67,6 +68,7 @@
             {%- if forloop.last and author_array_limit == author_array_size -%}and&nbsp;{%- endif -%}
           {%- endif -%}
           {%- if author_is_self -%}
+            {%- assign self_pos = forloop.index -%}
             <strong style="text-decoration: underline;">{{author.first}} {{author.last}}</strong>
           {%- else -%}
             {%- if coauthor_url -%}
@@ -144,6 +146,13 @@
           {{ entry.note | strip }}
         </div>
         {%- endif %}
+        {%- comment -%} Machine-readable facts for the publication summary chart (publications page):
+          role f = first author, h = co-first (second author on a "contributed equally" note), c = co-author {%- endcomment -%}
+        {%- assign pub_role = 'c' -%}
+        {%- if self_pos == 1 -%}{%- assign pub_role = 'f' -%}
+        {%- elsif self_pos == 2 and entry.note contains 'contributed equally' -%}{%- assign pub_role = 'h' -%}
+        {%- endif %}
+        <span class="pub-meta" hidden data-type="{{ entry.type }}" data-manuscript="{{ entry.manuscript }}" data-role="{{ pub_role }}"></span>
 
           <!-- Links/Buttons -->
           <div class="links">
