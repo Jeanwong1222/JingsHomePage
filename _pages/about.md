@@ -28,26 +28,7 @@ honors: true
 services: true
 ---
 
-I am a Ph.D. candidate in **Educational Psychology and Research Methodology** at Purdue University, working under the guidance of Professor [Hua-Hua Chang](https://education.purdue.edu/about/directory/hua-hua-chang/).
-
-As testing unfolds, examinee behavior and item performance can change in ways that threaten the interpretation of scores. I develop **real-time monitoring, in-session intervention, and continuous item-bank maintenance** methods for **adaptive, responsive, and self-renewing live digital assessment**. Across these lines, I **integrate AI with psychometric methods** (item response theory, computerized adaptive testing, diagnostic classification, and Bayesian modeling) and explore the **validation of AI applications**.
-
-<div class="research-pillars">
-  <a class="pillar pillar--monitoring" href="{{ '/publications-by-topic/' | relative_url }}#monitoring">
-    <div class="pillar-title">🚨 Real-Time Assessment Monitoring</div>
-    <div class="pillar-detail">Monitor individual behavior and item performance as live assessment unfolds.</div>
-  </a>
-  <a class="pillar pillar--intervention" href="{{ '/publications-by-topic/' | relative_url }}#intervention">
-    <div class="pillar-title">🛡️ In-Session Intervention</div>
-    <div class="pillar-detail">Develop and evaluate interventions informed by monitoring evidence to improve the accuracy and fairness of individual scores.</div>
-  </a>
-  <a class="pillar pillar--item" href="{{ '/publications-by-topic/' | relative_url }}#item">
-    <div class="pillar-title">♻️ Continuous Item-Bank Maintenance</div>
-    <div class="pillar-detail">Maintain item banks through online calibration, content screening, and replenishment.</div>
-  </a>
-</div>
-
-My research has been recognized and supported by the [Ross Fellowship](https://www.purdue.edu/gradschool/fellowship/funding-resources-for-students/fellowships/managed-fellowships/recruitment-fellowships.html) (2023–2026, 2027–2028) and the **[ETS Harold Gulliksen Psychometric Research Fellowship](https://www-stg.eu.ets.org/research/internship-fellowship/about/harold-gulliksen.html)** (2026–2027).
+{% include research_intro.html %}
 
 
 

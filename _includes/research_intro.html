@@ -1,0 +1,82 @@
+<!-- research_intro.html: homepage intro (text left) + research clover (right).
+     Hover / focus a leaf: it stays bright, the others fade, its description shows below.
+     Click a leaf: go to that section of Publications by Topic. Touch: first tap shows, second tap opens. -->
+<div class="intro-clover">
+  <div class="intro-text">
+    <p>I am a Ph.D. candidate in Educational Psychology and Research Methodology at Purdue University, advised by Professor <a href="https://education.purdue.edu/about/directory/hua-hua-chang/">Hua-Hua Chang</a>.</p>
+    <p>I develop methods for <strong>adaptive, responsive, and self-renewing live digital assessment</strong>, integrating AI with psychometric methods and exploring the validation of AI applications.</p>
+    <p class="hand-line">My research grows along three connected lines &rarr;</p>
+    <p>My work is supported by the <a href="https://www.purdue.edu/gradschool/fellowship/funding-resources-for-students/fellowships/managed-fellowships/recruitment-fellowships.html">Ross Fellowship</a> and the <a href="https://www-stg.eu.ets.org/research/internship-fellowship/about/harold-gulliksen.html">ETS Harold Gulliksen Psychometric Research Fellowship</a>.</p>
+  </div>
+  <div class="clover-wrap">
+    <svg class="clover" viewBox="-338 -345 676 650" role="img" aria-label="Three research lines: real-time assessment monitoring, in-session intervention, and continuous item-bank maintenance">
+      <defs>
+        <path id="clover-heart" d="M0,0 C-18,-30 -70,-62 -112,-112 C-158,-168 -150,-246 -88,-262 C-44,-273 -12,-246 0,-214 C14,-250 50,-276 96,-262 C156,-243 162,-170 116,-112 C74,-60 18,-30 0,0 Z"/>
+        <marker id="clover-ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1,1 L8,5 L1,9" fill="none" stroke="#7d8fcf" stroke-width="1.6" stroke-linecap="round"/></marker>
+        <path id="clover-threadA" d="M -51.4,291.5 A 296 296 0 1 1 226.7,190.3" fill="none"/>
+        <path id="clover-threadB" d="M -205.3,172.3 A 268 268 0 1 1 46.5,263.9" fill="none"/>
+      </defs>
+      <path d="M4,8 C 16,80 10,150 -26,230" fill="none" stroke="#b9c9a8" stroke-width="4" stroke-linecap="round"/>
+      <a class="leaf" data-k="m" href="{{ '/publications-by-topic/' | relative_url }}#monitoring">
+        <use class="shape" href="#clover-heart" transform="scale(1.18)" fill="#fbeeee" stroke="#cfcfcf" stroke-width="1.4"/>
+        <g fill="none" stroke="#d98c8c" stroke-width="2"><circle cx="-83" cy="-106" r="6"/><circle cx="85" cy="-113" r="7"/></g>
+        <text class="lt" text-anchor="middle"><tspan x="0" y="-200">Real-Time</tspan><tspan x="0" y="-176">Assessment</tspan><tspan x="0" y="-152">Monitoring</tspan></text>
+        <path class="ul" d="M-56,-140 Q0,-144 56,-139"/>
+      </a>
+      <a class="leaf" data-k="i" href="{{ '/publications-by-topic/' | relative_url }}#intervention">
+        <use class="shape" href="#clover-heart" transform="rotate(120) scale(1.18)" fill="#f1eef8" stroke="#cfcfcf" stroke-width="1.4"/>
+        <g fill="none" stroke="#9c8cc9" stroke-width="2"><circle cx="118" cy="177" r="6"/></g>
+        <text class="lt" text-anchor="middle"><tspan x="172" y="86">In-Session</tspan><tspan x="172" y="110">Intervention</tspan></text>
+        <path class="ul" d="M119,122 Q172,118 225,123"/>
+      </a>
+      <a class="leaf" data-k="b" href="{{ '/publications-by-topic/' | relative_url }}#item">
+        <use class="shape" href="#clover-heart" transform="rotate(240) scale(1.18)" fill="#eaf4ef" stroke="#cfcfcf" stroke-width="1.4"/>
+        <g fill="#7fb69a"><circle cx="-113" cy="177" r="7"/></g>
+        <text class="lt" text-anchor="middle"><tspan x="-172" y="74">Continuous</tspan><tspan x="-172" y="98">Item-Bank</tspan><tspan x="-172" y="122">Maintenance</tspan></text>
+        <path class="ul" d="M-225,134 Q-172,130 -119,135"/>
+      </a>
+      <!-- the two AI threads run through all three leaves -->
+      <g class="threads" pointer-events="none">
+        <use href="#clover-threadA" stroke="#7d8fcf" stroke-width="1.8" stroke-dasharray="1 7" stroke-linecap="round" marker-end="url(#clover-ah)"/>
+        <use href="#clover-threadB" stroke="#7d8fcf" stroke-width="1.8" stroke-dasharray="1 7" stroke-linecap="round" marker-end="url(#clover-ah)"/>
+        <text class="ring-t" dy="-8"><textPath href="#clover-threadA" startOffset="43%" text-anchor="middle">AI &#215; psychometric methods</textPath></text>
+        <text class="ring-t" dy="-8"><textPath href="#clover-threadB" startOffset="57%" text-anchor="middle">validation of AI applications</textPath></text>
+      </g>
+      <circle r="7" fill="#e07a5f"/>
+    </svg>
+    <div class="clover-cap" id="clover-cap"><span class="hint">hover a leaf to explore &#8599;</span></div>
+  </div>
+</div>
+<script>
+(function () {
+  var text = {
+    m: '<b>Real-Time Assessment Monitoring.</b> Monitor individual behavior and item performance as live assessment unfolds.',
+    i: '<b>In-Session Intervention.</b> Develop and evaluate interventions informed by monitoring evidence to improve the accuracy and fairness of individual scores.',
+    b: '<b>Continuous Item-Bank Maintenance.</b> Maintain item banks through online calibration, content screening, and replenishment.'
+  };
+  var svg = document.querySelector('.intro-clover .clover');
+  var cap = document.getElementById('clover-cap');
+  if (!svg || !cap) return;
+  var idle = cap.innerHTML;
+  var leaves = Array.prototype.slice.call(svg.querySelectorAll('.leaf'));
+  function show(l) {
+    leaves.forEach(function (x) { x.classList.toggle('on', x === l); });
+    svg.classList.add('has-focus');
+    cap.innerHTML = text[l.getAttribute('data-k')];
+  }
+  function clear() {
+    leaves.forEach(function (x) { x.classList.remove('on'); });
+    svg.classList.remove('has-focus');
+    cap.innerHTML = idle;
+  }
+  leaves.forEach(function (l) {
+    l.addEventListener('mouseenter', function () { show(l); });
+    l.addEventListener('focus', function () { show(l); });
+    // touch screens: first tap shows the description, second tap follows the link
+    l.addEventListener('click', function (e) {
+      if (window.matchMedia('(hover: none)').matches && !l.classList.contains('on')) { e.preventDefault(); show(l); }
+    });
+  });
+  svg.addEventListener('mouseleave', clear);
+})();
+</script>

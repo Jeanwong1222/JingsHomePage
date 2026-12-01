@@ -8,7 +8,11 @@ nav_order: 1
 ---
 <!-- _pages/publications.md -->
 
-<p class="pub-summary"><strong>10</strong> peer-reviewed journal articles published (<strong>5 as first author</strong>), <strong>5</strong> manuscripts under review or revision (2 as first author, 1 as co-first author), <strong>2</strong> book chapters, and <strong>14</strong> conference presentations (13 as first author).</p>
+<div class="pub-stats-legend">
+  <span class="hand">my research so far ✿</span>
+  <span id="pub-lg-f">first author</span><span id="pub-lg-h">co-first</span><span id="pub-lg-c">co-author</span><span>· one clover = 3 papers</span>
+</div>
+<div class="pub-stats" id="pub-stats"></div>
 
 <p class="pub-intro">You can also <a href="{{ '/publications-by-topic/' | relative_url }}">browse publications by topic</a>.</p>
 
@@ -41,3 +45,9 @@ nav_order: 1
   {% bibliography -f {{ site.scholar.bibliography }} -q @unpublished %}
 
 </div>
+
+<!-- Every entry, hidden: pub-summary.js counts these to draw the summary above, then removes them -->
+<div id="pub-src" hidden>
+  {% bibliography -f {{ site.scholar.bibliography }} -q @* %}
+</div>
+<script src="{{ '/assets/js/pub-summary.js' | relative_url }}"></script>
