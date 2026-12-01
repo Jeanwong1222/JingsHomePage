@@ -18,7 +18,7 @@ nav_order: 2
   <h2 id="intervention" class="research-line line--intervention">🛡️ In-Session Intervention</h2>
   {% bibliography -f {{ site.scholar.bibliography }} -q @inproceedings[line=intervention] %}
 
-  <h2 id="item" class="research-line line--item">♻️ Continuous Item-Pool Maintenance</h2>
+  <h2 id="item" class="research-line line--item">♻️ Continuous Item-Bank Maintenance</h2>
   {% bibliography -f {{ site.scholar.bibliography }} -q @inproceedings[line=item] %}
 
   <h2 id="other" class="research-line line--other">Related Research in Educational Measurement and Learning</h2>

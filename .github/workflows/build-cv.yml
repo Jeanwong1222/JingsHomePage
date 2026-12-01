@@ -1,13 +1,10 @@
 name: build-cv
 
-# Recompiles the LaTeX CV to a PDF whenever cv/ changes, and commits the
-# refreshed PDF into assets/pdf/ (which the site serves). Kept separate from
-# deploy.yml so a LaTeX error can never break the website deploy.
+# Recompiles the LaTeX CV to a PDF and commits it into assets/pdf/ (which the
+# site serves). Manual-only since 2026-11-30: the published PDF is Jing's own
+# final build (her TeX version spaces lines slightly differently), committed
+# directly to assets/pdf/. Run this by hand only to regenerate from cv/.
 on:
-  push:
-    branches: [main, master]
-    paths:
-      - 'cv/**'
   workflow_dispatch:
 
 permissions:
