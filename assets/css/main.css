@@ -1398,6 +1398,22 @@ ul.honors-list li::marker {
   --line-bg: rgba(107, 114, 128, 0.08);
 }
 
+/* Detect / Act / Validate lines (Presentations page + homepage clover) */
+.line--detect {
+  --line-color: #e74c3c;
+  --line-bg: rgba(231, 76, 60, 0.08);
+}
+
+.line--act {
+  --line-color: #8e44ad;
+  --line-bg: rgba(142, 68, 173, 0.08);
+}
+
+.line--validate {
+  --line-color: #16a085;
+  --line-bg: rgba(22, 160, 133, 0.08);
+}
+
 .line--chapter {
   --line-color: #8e44ad;
   --line-bg: rgba(142, 68, 173, 0.08);
@@ -1678,6 +1694,14 @@ svg.clover .lt {
   pointer-events: none;
 }
 
+svg.clover .lk {
+  font-family: "Google Sans Flex", Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  pointer-events: none;
+}
+
 svg.clover .ul {
   stroke: #e07a5f;
   stroke-width: 2.2;
@@ -1693,8 +1717,30 @@ svg.clover .ring-t {
   letter-spacing: 0.5px;
 }
 
+.intro-clover .rq-list {
+  margin: -4px 0 14px;
+  padding-left: 1.3em;
+}
+
+.intro-clover .rq-list li {
+  margin: 3px 0;
+  line-height: 1.5;
+}
+
+.intro-clover .rq-detect::marker {
+  color: #e74c3c;
+}
+
+.intro-clover .rq-act::marker {
+  color: #8e44ad;
+}
+
+.intro-clover .rq-validate::marker {
+  color: #16a085;
+}
+
 .clover-cap {
-  min-height: 4.2em;
+  min-height: 5.6em;
   margin-top: 2px;
   font-size: 13.5px;
   line-height: 1.5;
