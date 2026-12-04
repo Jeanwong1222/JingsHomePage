@@ -1718,25 +1718,67 @@ svg.clover .ring-t {
 }
 
 .intro-clover .rq-list {
+  list-style: none;
   margin: -4px 0 14px;
-  padding-left: 1.3em;
+  padding: 0;
 }
 
 .intro-clover .rq-list li {
-  margin: 3px 0;
-  line-height: 1.5;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  margin: 5px 0;
+  line-height: 1.45;
 }
 
-.intro-clover .rq-detect::marker {
-  color: #e74c3c;
+.intro-clover .rq-k {
+  flex: 0 0 88px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
 }
 
-.intro-clover .rq-act::marker {
-  color: #8e44ad;
+.intro-clover .rq-detect {
+  color: #c0392b;
 }
 
-.intro-clover .rq-validate::marker {
-  color: #16a085;
+.intro-clover .rq-act {
+  color: #7d3c98;
+}
+
+.intro-clover .rq-validate {
+  color: #138d75;
+}
+
+.intro-clover .rq-q {
+  font-family: "Mali", cursive;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 15.5px;
+  color: var(--ink);
+}
+
+svg.clover .loop .line {
+  fill: none;
+  stroke: #7d8fcf;
+  stroke-width: 2;
+  stroke-dasharray: 1 7;
+  stroke-linecap: round;
+}
+
+svg.clover .loop .hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 26;
+}
+
+svg.clover .loop .step {
+  cursor: default;
+}
+
+svg.clover .loop .step:hover .line {
+  stroke: #4a5fa8;
 }
 
 .clover-cap {
