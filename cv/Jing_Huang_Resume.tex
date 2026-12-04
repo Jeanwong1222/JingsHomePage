@@ -1,0 +1,151 @@
+%=======================================================================
+%  Jing Huang — Industry Research Resume (2 pages)
+%  Same visual style as cv/Jing_Huang_CV.tex, condensed for industry roles.
+%  Compile: pdflatex (run twice); the site serves assets/pdf/Jing_Huang_Resume.pdf.
+%=======================================================================
+\documentclass[10.5pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=0.75in,top=0.6in,bottom=0.6in]{geometry}
+\usepackage{XCharter}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+\usepackage{hyperref}
+\usepackage{xurl}
+\usepackage{needspace}
+
+\definecolor{accent}{HTML}{1F4E79}
+\definecolor{textdark}{HTML}{1A1A1A}
+\definecolor{textgray}{HTML}{333333}
+\definecolor{linkblue}{HTML}{0645AD}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={Jing Huang Resume}}
+
+\setlength{\parindent}{0pt}
+\color{textgray}
+
+\renewcommand{\section}[1]{%
+  \needspace{5\baselineskip}\vspace{9pt}\par
+  {\fontsize{13}{15}\selectfont\bfseries\scshape\color{accent}#1}\hspace{6pt}%
+  {\color{accent}\leaders\hrule height 0.8pt\hfill\kern0pt}\par\vspace{5pt}}
+
+% One-line role: Organization | Title ............ dates
+\newcommand{\job}[3]{\needspace{2\baselineskip}{\color{textdark}\textbf{#1}} \textbar{} #2\hfill#3\par\vspace{1pt}}
+% One-line row (left text, right date)
+\newcommand{\row}[2]{\needspace{1\baselineskip}#1\hfill#2\par\vspace{1.5pt}}
+% Project: bold title + right-aligned status, then a one-line description
+\newcommand{\project}[3]{\needspace{2\baselineskip}{\color{textdark}\textbf{#1}}\hfill{\itshape #2}\par #3\par\vspace{4pt}}
+
+\newlist{cvbullets}{itemize}{1}
+\setlist[cvbullets]{leftmargin=1.2em,itemsep=1pt,topsep=1pt,parsep=0pt,label=\textcolor{accent}{\small$\bullet$}}
+\newlist{pubs}{enumerate}{1}
+\setlist[pubs]{leftmargin=1.6em,itemsep=3pt,topsep=2pt,label=\arabic*.}
+\newcommand{\me}[1]{\textbf{#1}}
+\newcommand{\doi}[1]{[\href{https://doi.org/#1}{\textcolor{linkblue}{doi}}]}
+
+%=======================================================================
+\begin{document}
+
+% ---- Header --------------------------------------------------------------
+\begin{minipage}[b]{0.58\textwidth}
+  {\Huge\scshape\bfseries\color{textdark}Jing Huang}\\[4pt]
+  {\color{textdark}Quantitative Research \textbar{} Psychometrics \textbar{} AI Evaluation}\\
+  {\color{textgray}West Lafayette, IN}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.40\textwidth}
+  \raggedleft\small
+  \faEnvelope[regular]~\href{mailto:huan1936@purdue.edu}{huan1936@purdue.edu}\quad
+  \faPhone*~+1 765 694 9535\\
+  \faGlobe~\href{https://jinghuang.org}{jinghuang.org}\quad
+  \faLinkedin~\href{https://www.linkedin.com/in/jing-huang-85645a292}{LinkedIn}\quad
+  \faGithub~\href{https://github.com/Jeanwong1222}{GitHub}
+\end{minipage}
+\vspace{2pt}
+
+% ---- Professional Summary -----------------------------------------------
+\section{Professional Summary}
+Quantitative researcher specializing in psychometrics, statistical modeling, and AI evaluation. Experienced in developing sequential methods for real-time anomaly detection, adaptive decision-making algorithms, and measurement frameworks for evaluating AI-generated outputs.
+
+% ---- Education ------------------------------------------------------------
+\section{Education}
+\row{{\color{textdark}\textbf{Purdue University}} \textbar{} Ph.D., Educational Psychology and Research Methodology}{Expected May 2027}
+\row{{\color{textdark}\textbf{Purdue University}} \textbar{} M.S., Applied Statistics (concurrent with the Ph.D.)}{Expected May 2027}
+\row{{\color{textdark}\textbf{East China Normal University}} \textbar{} M.Ed., Educational Psychology}{Jun. 2023}
+\row{{\color{textdark}\textbf{East China Normal University}} \textbar{} B.S., Statistics}{Jun. 2020}
+
+% ---- Technical Skills -------------------------------------------------------
+\section{Technical Skills}
+\begin{cvbullets}
+  \item \textbf{Statistical Modeling:} Bayesian modeling, IRT, cognitive diagnosis, mixture models, multilevel modeling, machine learning.
+  \item \textbf{Sequential Analysis and Adaptive Algorithms:} Time series analysis, CUSUM, change-point detection, anomaly detection, adaptive testing.
+  \item \textbf{AI Evaluation:} LLM evaluation, psychometric validation, reliability analysis.
+  \item \textbf{Programming and Software:} R, MATLAB, Mplus, flexMIRT.
+\end{cvbullets}
+
+% ---- Research Experience ----------------------------------------------------
+\section{Research Experience}
+\job{ETS}{Harold Gulliksen Psychometric Research Fellow}{Aug. 2026 -- Present}
+{\small\itshape Mentors: Sandip Sinharay and Michael Fauss}\par\vspace{1pt}
+\begin{cvbullets}
+  \item Develop sequential Bayesian methods for real-time anomaly detection in high-stakes digital assessments.
+  \item Design multicategory mixture models for identifying distinct behavioral patterns from response and response-time data.
+  \item Develop evidence-driven adaptive interventions to detect external AI assistance and mitigate its impact on measurement accuracy.
+  \item Evaluate detection and intervention performance through large-scale Monte Carlo simulations.
+\end{cvbullets}\vspace{4pt}
+\job{NCCPA}{Psychometric Research Intern}{Jun. 2026 -- Aug. 2026}
+{\small\itshape National Commission on Certification of Physician Assistants}\par\vspace{1pt}
+\begin{cvbullets}
+  \item Evaluated the reliability of LLM-generated content ratings using structured evaluation rubrics and generalizability theory.
+  \item Developed Bayesian change-point detection models incorporating AI-derived prior information for real-time item-compromise monitoring.
+  \item Investigated the decision value of AI-derived vulnerability signals in high-stakes professional certification assessments.
+\end{cvbullets}\vspace{4pt}
+\job{Purdue University}{Graduate Research Assistant, NSF-Funded Research Project}{Aug. 2024 -- Jul. 2025}
+\begin{cvbullets}
+  \item Developed and optimized computerized adaptive testing algorithms for personalized measurement and diagnostic classification.
+  \item Led parameter estimation, adaptive item selection, online calibration, and simulation-based algorithm evaluation.
+  \item Conducted psychometric analyses of operational data from the \href{https://lassoeducation.org}{LASSO} assessment platform.
+\end{cvbullets}
+
+\newpage
+% ---- Additional Experience -------------------------------------------------
+\section{Additional Experience}
+\job{Purdue University}{Statistical Consultant, Psychometric Investigation Laboratory}{Dec. 2023 -- Present}
+\begin{cvbullets}
+  \item Advise researchers on statistical modeling, experimental design, and data management.
+  \item Designed and delivered a machine learning workshop for 31 participants.
+\end{cvbullets}\vspace{4pt}
+\job{East China Normal University}{Research Assistant}{Apr. 2021 -- Jun. 2023}
+\begin{cvbullets}
+  \item Applied Rasch analysis and multilevel modeling to data from 4,833 students across 48 schools.
+\end{cvbullets}
+
+% ---- Selected Research Projects ----------------------------------------------
+\section{Selected Research Projects}
+\project{Psychometric Validation of Generative AI Outputs}{Published \textperiodcentered{} \textit{Applied Measurement in Education}, 2026}{Developed a cognitive design framework for controlling cognitive alignment and difficulty in LLM-generated assessment items.}
+\project{LLM-Based Content Similarity Evaluation}{Revised and resubmitted}{Developed a dual-dimensional LLM framework for automated content similarity assessment.}
+\project{Real-Time Statistical Drift Detection}{Published \textperiodcentered{} \textit{Psychometrika}, 2026}{Developed adaptive CUSUM methods for sequential detection of parameter drift in dynamic assessment systems.}
+\project{Dual-Target Adaptive Decision-Making}{Ongoing research}{Developed a time-varying weighting framework for balancing multiple measurement objectives during adaptive assessment.}
+
+% ---- Selected Publications -------------------------------------------------
+\section{Selected Publications}
+10 peer-reviewed journal articles, including 5 first-author publications. Full publication list available on \href{https://scholar.google.com/citations?user=KYPNfGYAAAAJ}{Google Scholar}.
+\begin{pubs}
+\item \me{Huang, J.}, \& Chang, H.-H. (2026). A Cognitive Design System Approach to Enhancing Cognitive Alignment and Difficulty Control in Gen-AI Item Generation. \textit{Applied Measurement in Education}, 1--21. \doi{10.1080/08957347.2026.2740622}
+\item \me{Huang, J.}, \& Chang, H.-H. (2026). Real-Time Monitoring of Item Parameter Drift in CD-CAT via Adaptive CUSUM Charts. \textit{Psychometrika}, 1--30. \doi{10.1017/psy.2026.10140}
+\item \me{Huang, J.}, Zhang, Y., Morphew, J.~W., Nissen, J.~M., Van Dusen, B., \& Chang, H.-H. (2025). Two-phase Content-balancing CD-CAT Online Item Calibration. \textit{Journal of Educational Measurement, 62}(4), 787--808. \doi{10.1111/jedm.70012}
+\item Zhang, J., Liang, X., \& \me{Huang, J.} (conditional accept). A Multi-Agent Large Language Model Framework for Automated Q-Matrix Generation. \textit{Psychometrika}.
+\end{pubs}
+
+% ---- Selected Honors and Awards -------------------------------------------
+\section{Selected Honors and Awards}
+\row{ETS Harold Gulliksen Psychometric Research Fellowship}{2026}
+\row{NCME Graduate Student Works-in-Progress Competition, Award Winner}{2026}
+\row{Ross Fellowship, Purdue University}{2023}
+\row{Third Prize, Graduate Statistical Modeling Contest (Team Leader)}{2020}
+\row{Meritorious Winner, Interdisciplinary Contest in Modeling (ICM)}{2019}
+
+\vspace{6pt}
+{\color{textdark}\textbf{Professional Service:}} Reviewer for \textit{Psychometrika} and \textit{Journal of Computerized Adaptive Testing}.
+
+\end{document}
