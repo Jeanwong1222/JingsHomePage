@@ -6,16 +6,21 @@
     <p>I am a Ph.D. candidate in Educational Psychology and Research Methodology at Purdue University, advised by Professor <a href="https://education.purdue.edu/about/directory/hua-hua-chang/">Hua-Hua Chang</a>.</p>
     <p>My research lies at the intersection of psychometrics, statistical modeling, and artificial intelligence. I am driven by three interconnected questions:</p>
     <ul class="rq-list">
-      <li class="rq-detect">How can we detect emerging risks and changes in real time?</li>
-      <li class="rq-act">How can we make optimal decisions under uncertainty?</li>
-      <li class="rq-validate">How can we ensure that AI systems and their outputs are trustworthy?</li>
+      <li><span class="rq-k rq-detect">Detect</span><span class="rq-q">How can we detect emerging risks and changes in real time?</span></li>
+      <li><span class="rq-k rq-act">Act</span><span class="rq-q">How can we make optimal decisions under uncertainty?</span></li>
+      <li><span class="rq-k rq-validate">Validate</span><span class="rq-q">How can we ensure that AI systems and their outputs are trustworthy?</span></li>
     </ul>
     <p>These questions shape three interconnected lines of my research, with educational assessment as a primary application domain.</p>
   </div>
   <div class="clover-wrap">
-    <svg class="clover" viewBox="-335 -340 670 640" role="img" aria-label="Three research lines: Detect, real-time monitoring; Act, adaptive decision-making; Validate, AI evaluation and validation">
+    <svg class="clover" viewBox="-350 -355 700 700" role="img" aria-label="Three research lines: Detect, real-time monitoring; Act, adaptive decision-making; Validate, AI evaluation and validation">
       <defs>
         <path id="clover-heart" d="M0,0 C-18,-30 -70,-62 -112,-112 C-158,-168 -150,-246 -88,-262 C-44,-273 -12,-246 0,-214 C14,-250 50,-276 96,-262 C156,-243 162,-170 116,-112 C74,-60 18,-30 0,0 Z"/>
+        <marker id="loop-ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1,1 L8,5 L1,9" fill="none" stroke="#7d8fcf" stroke-width="1.6" stroke-linecap="round"/></marker>
+        <path id="loop-da" d="M 52.1,-295.4 A 300 300 0 0 1 281.9,102.6" fill="none"/>
+        <path id="loop-av" d="M 229.8,192.8 A 300 300 0 0 1 -229.8,192.8" fill="none"/>
+        <path id="loop-av-t" d="M -229.8,192.8 A 300 300 0 0 0 229.8,192.8" fill="none"/>
+        <path id="loop-vd" d="M -281.9,102.6 A 300 300 0 0 1 -52.1,-295.4" fill="none"/>
       </defs>
       <path d="M4,8 C 16,80 10,150 -26,230" fill="none" stroke="#b9c9a8" stroke-width="4" stroke-linecap="round"/>
       <a class="leaf" data-k="d" href="{{ '/presentations/' | relative_url }}#detect">
@@ -39,6 +44,15 @@
         <text class="lt" text-anchor="middle"><tspan x="-172" y="92">AI Evaluation</tspan><tspan x="-172" y="116">and Validation</tspan></text>
         <path class="ul" d="M-232,128 Q-172,124 -112,129"/>
       </a>
+      <!-- feedback loop: Detect -> Act -> Validate -> Detect (hover a step to read it) -->
+      <g class="loop">
+        <g class="step" data-k="da"><use href="#loop-da" class="hit"/><use href="#loop-da" class="line" marker-end="url(#loop-ah)"/>
+          <text class="ring-t" dy="-9"><textPath href="#loop-da" startOffset="50%" text-anchor="middle">evidence &#8594; decisions</textPath></text></g>
+        <g class="step" data-k="av"><use href="#loop-av" class="hit"/><use href="#loop-av" class="line" marker-end="url(#loop-ah)"/>
+          <text class="ring-t" dy="24"><textPath href="#loop-av-t" startOffset="50%" text-anchor="middle">decisions &#8594; evaluation</textPath></text></g>
+        <g class="step" data-k="vd"><use href="#loop-vd" class="hit"/><use href="#loop-vd" class="line" marker-end="url(#loop-ah)"/>
+          <text class="ring-t" dy="-9"><textPath href="#loop-vd" startOffset="50%" text-anchor="middle">findings &#8594; better monitoring</textPath></text></g>
+      </g>
       <circle r="7" fill="#e07a5f"/>
     </svg>
     <div class="clover-cap" id="clover-cap"><span class="hint">hover a leaf to explore &#8599;</span></div>
@@ -49,7 +63,10 @@
   var text = {
     d: '<b>Detect &middot; Real-Time Monitoring.</b> Developing sequential statistical methods to detect anomalous behaviors, emerging risks, and changes in dynamic systems.',
     a: '<b>Act &middot; Adaptive Decision-Making.</b> Designing adaptive algorithms that leverage accumulating evidence to optimize measurement, personalization, and intervention.',
-    v: '<b>Validate &middot; AI Evaluation and Validation.</b> Developing and applying measurement frameworks to evaluate the reliability, validity, and quality of AI-generated outputs and AI-assisted decisions.'
+    v: '<b>Validate &middot; AI Evaluation and Validation.</b> Developing and applying measurement frameworks to evaluate the reliability, validity, and quality of AI-generated outputs and AI-assisted decisions.',
+    da: '<b>Detect &rarr; Act.</b> Adaptive decisions are made from the evidence gathered by real-time monitoring.',
+    av: '<b>Act &rarr; Validate.</b> Those decisions, and the AI applications behind them, are evaluated for validity and reliability.',
+    vd: '<b>Validate &rarr; Detect.</b> Validation results feed back to improve monitoring methods and systems.'
   };
   var svg = document.querySelector('.intro-clover .clover');
   var cap = document.getElementById('clover-cap');
@@ -72,6 +89,13 @@
     // touch screens: first tap shows the description, second tap follows the link
     l.addEventListener('click', function (e) {
       if (window.matchMedia('(hover: none)').matches && !l.classList.contains('on')) { e.preventDefault(); show(l); }
+    });
+  });
+  svg.querySelectorAll('.step').forEach(function (st) {
+    st.addEventListener('mouseenter', function () {
+      leaves.forEach(function (x) { x.classList.remove('on'); });
+      svg.classList.remove('has-focus');
+      cap.innerHTML = text[st.getAttribute('data-k')];
     });
   });
   svg.addEventListener('mouseleave', clear);
