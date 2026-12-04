@@ -512,7 +512,7 @@ svg.clover .ring-t { font-family: 'Caveat', cursive; font-size: 30px; fill: #5a6
 .pub-stats-legend .hand { font-family: 'Caveat', cursive; font-size: 22px; color: #5a6fb0; margin-right: auto; }
 .pub-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 1rem; }
 .pub-stats .stat { border-radius: 16px; padding: 16px 16px 14px; background: color-mix(in srgb, var(--c) 9%, #fff); }
-.pub-stats .num { font-size: 40px; font-weight: 500; line-height: 1; color: var(--ink); letter-spacing: -0.5px; }
+.pub-stats .num { font-size: 30px; font-weight: 500; line-height: 1; color: var(--ink); letter-spacing: -0.5px; }
 .pub-stats .lbl { font-size: 14px; color: var(--ink); margin: 6px 0 8px; font-weight: 500; }
 .pub-stats .clovers { display: flex; flex-wrap: wrap; gap: 2px 3px; min-height: 28px; }
 .pub-stats .clovers svg { width: 28px; height: 28px; display: block; overflow: visible; }
