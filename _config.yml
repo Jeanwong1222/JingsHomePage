@@ -211,6 +211,8 @@ exclude:
   - Gemfile.lock
   - vendor
   - cv          # LaTeX CV source; the built PDF is served from assets/pdf/
+  - AGENTS.md   # maintenance guide for AI assistants (repo only, not published)
+  - CLAUDE.md
 keep_files:
   - CNAME
   - .nojekyll
